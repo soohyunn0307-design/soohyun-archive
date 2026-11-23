@@ -261,26 +261,27 @@ const pages = {
             </nav>`;
     },
 
-    /* ----- Journal 목록 ----- */
+    /* ----- Journal 목록: 따로 열리는 페이지 (journal.html = All, ?stars=1 / 2 / 3) ----- */
     journal() {
+        const n = ["1", "2", "3"].includes(params.get("stars")) ? params.get("stars") : "all";
+        document.querySelectorAll(".star-tabs a").forEach((a) => {
+            const on = a.dataset.stars === n;
+            a.classList.toggle("is-active", on);
+            if (on) a.setAttribute("aria-current", "page");
+        });
+        document.title = `Journal ${n === "all" ? "All" : stars(Number(n))} — Lee Soohyun`;
+        const items = n === "all" ? A.journal : A.journal.filter((p) => p.stars === Number(n));
         const grid = $("#grid");
-        const tabs = document.querySelectorAll(".star-tabs button");
-        const show = (n) => {
-            tabs.forEach((b) => b.classList.toggle("is-active", b.dataset.stars === String(n)));
-            grid.replaceChildren(
-                ...A.journal
-                    .filter((p) => n === "all" || p.stars === Number(n))
-                    .map((p) => afterimageTile({
-                        href: `photo.html?id=${p.id}`,
-                        src: p.src,
-                        alt: photoTitle(p),
-                        ratio: "3 / 2",
-                    }))
-            );
-            history.replaceState(null, "", n === "all" ? "journal.html" : `journal.html?stars=${n}`);
-        };
-        tabs.forEach((b) => b.addEventListener("click", () => show(b.dataset.stars)));
-        show(params.get("stars") || "all");
+        if (!items.length) {
+            grid.outerHTML = `<p class="empty">아직 사진이 없어요.</p>`;
+            return;
+        }
+        grid.replaceChildren(...items.map((p) => afterimageTile({
+            href: `photo.html?id=${p.id}`,
+            src: p.src,
+            alt: photoTitle(p),
+            ratio: "3 / 2",
+        })));
     },
 
     /* ----- 사진 상세 ----- */
@@ -291,7 +292,7 @@ const pages = {
             root.innerHTML = `<p class="empty">사진을 찾을 수 없어요. <a href="journal.html">Journal로 돌아가기</a></p>`;
             return;
         }
-        // 위쪽 별 탭은 이 사진의 별점을 표시 (누르면 해당 목록으로)
+        // 위쪽 별 탭은 이 사진의 별점을 표시 (누르면 해당 별점 페이지로)
         document.querySelectorAll(".star-tabs a").forEach((a) =>
             a.classList.toggle("is-active", a.dataset.stars === String(p.stars)));
 
@@ -300,49 +301,23 @@ const pages = {
         const score = (x) => (p.place && x.place === p.place ? 2 : 0) + (x.stars === p.stars ? 1 : 0);
         const similar = others.sort((a, b) => score(b) - score(a)).slice(0, 3);
 
+        // 비어 있는 정보는 표시하지 않음
+        const title = [p.date, p.place].filter(Boolean).join(" ");
         root.innerHTML = `
             <div class="detail">
-                <div class="detail-media"><img src="${p.src}" alt="${escapeHtml(photoTitle(p))}"></div>
+                <div class="detail-media"><img src="${p.src}" alt="${escapeHtml(title || "Journal 사진")}"></div>
                 <div class="detail-info">
-                    <h1>${escapeHtml(photoTitle(p))}</h1>
-                    <p class="meta">${escapeHtml(p.info || "사진 정보")}</p>
+                    ${title ? `<h1>${escapeHtml(title)}</h1>` : ""}
+                    ${p.info ? `<p class="meta">${escapeHtml(p.info)}</p>` : ""}
                     ${p.comment ? `<p class="comment">${escapeHtml(p.comment)}</p>` : ""}
-                    <div class="rate">
-                        <div class="rate-options" role="group" aria-label="이 사진에 별점 주기">
-                            <button type="button" data-v="1" aria-label="별 하나">☆</button>
-                            <button type="button" data-v="2" aria-label="별 둘">☆☆</button>
-                            <button type="button" data-v="3" aria-label="별 셋">☆☆☆</button>
-                        </div>
-                        <p class="rate-note" id="rateNote">이 잔상에 별점을 남겨 주세요</p>
-                    </div>
                 </div>
             </div>
             <p class="section-label">비슷한 사진</p>
-            <div class="grid grid--three" id="similar"></div>`;
+            <div class="grid grid--three" id="similar"></div>
+            <nav class="detail-nav"><a href="journal.html?stars=${p.stars}">← Journal ${stars(p.stars)}</a></nav>`;
 
         $("#similar").append(...similar.map((x) =>
             afterimageTile({ href: `photo.html?id=${x.id}`, src: x.src, alt: photoTitle(x), ratio: "3 / 2" })));
-
-        // 방문자 별점 — 지금은 이 브라우저에만 저장됨 (모두가 공유하려면 서버가 필요)
-        const key = `rating:${p.id}`;
-        const buttons = document.querySelectorAll(".rate-options button");
-        const paint = (v) => buttons.forEach((b) => {
-            const n = Number(b.dataset.v);
-            b.textContent = (n === v ? "★" : "☆").repeat(n);
-            b.classList.toggle("is-chosen", n === v);
-        });
-        let saved = null;
-        try { saved = Number(localStorage.getItem(key)) || null; } catch (e) {}
-        if (saved) {
-            paint(saved);
-            $("#rateNote").textContent = "별점을 남겨 주셔서 고마워요";
-        }
-        buttons.forEach((b) => b.addEventListener("click", () => {
-            const v = Number(b.dataset.v);
-            paint(v);
-            try { localStorage.setItem(key, v); } catch (e) {}
-            $("#rateNote").textContent = "별점을 남겨 주셔서 고마워요";
-        }));
     },
 };
 

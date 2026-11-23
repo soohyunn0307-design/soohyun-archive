@@ -392,38 +392,6 @@ button {
     color: var(--muted);
 }
 
-/* 방문자 별점 */
-.rate {
-    margin-top: 80px;
-    text-align: right;
-}
-
-.rate-options {
-    display: inline-flex;
-    gap: 22px;
-    font-size: 26px;
-    letter-spacing: 1px;
-}
-
-.rate-options button {
-    color: #222;
-    transition: transform 0.15s ease;
-}
-
-.rate-options button:hover {
-    transform: translateY(-2px);
-}
-
-.rate-options button.is-chosen {
-    color: #222;
-}
-
-.rate-note {
-    margin-top: 12px;
-    font-size: 13px;
-    color: var(--muted);
-}
-
 /* =========================================================
    Artist's notes
    ========================================================= */
