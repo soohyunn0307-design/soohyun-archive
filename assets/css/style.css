@@ -414,8 +414,7 @@ button {
     color: #222;
 }
 
-/* 한글 → 영문으로 넘어가는 곳에만 넓은 간격 */
-.notes p[lang="ko"] + p[lang="en"] {
+.notes p + p[lang="en"] {
     margin-top: 2.6em;
 }
 
