@@ -11,8 +11,8 @@ const params = new URLSearchParams(location.search);
 const escapeHtml = (s = "") =>
     String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-// "남은 장면 I, 2026, 130.3 × 193.9 cm, 장지에 채색" — 비어 있는 값은 건너뜀
-const workCaption = (w) => [w.title, w.year, w.size, w.medium].filter(Boolean).join(", ");
+// "Pantheon, 2023, 장지에 채색, 72.7 × 116.8 cm" (제목, 연도, 재료, 크기) — 비어 있는 값은 건너뜀
+const workCaption = (w) => [w.title, w.year, w.medium, w.size].filter(Boolean).join(", ");
 
 const stars = (n) => "★".repeat(n);
 
@@ -29,13 +29,13 @@ const TRAIL = {
     hold: 4,          // 최대 몇 초 동안 효과를 이어 갈지
 };
 
-function afterimageTile({ href, src, alt, caption, ratio }) {
+function afterimageTile({ href, src, alt, caption, ratio, posY }) {
     const a = document.createElement("a");
     a.className = "tile";
     a.href = href;
     a.innerHTML = `
-        <div class="ai"${ratio ? ` style="--ratio:${ratio}"` : ""}>
-            <img class="ai-main" src="${src}" alt="${escapeHtml(alt)}" loading="lazy">
+        <div class="ai"${ratio ? ` style="--ratio:${ratio}"` : ""}${posY != null ? ` data-pos-y="${posY}"` : ""}>
+            <img class="ai-main" src="${src}" alt="${escapeHtml(alt)}" loading="lazy"${posY != null ? ` style="object-position: 50% ${posY}%"` : ""}>
             <canvas class="ai-trail" aria-hidden="true"></canvas>
         </div>
         ${caption ? `<p class="cap">${escapeHtml(caption)}</p>` : ""}`;
@@ -51,11 +51,12 @@ function attachTrail(box) {
     let vx = 0, vy = 0, running = false, quietFor = 0, last = 0, W = 0, H = 0, dpr = 1;
     let buf, bctx;
 
-    // 이미지를 object-fit: cover 와 똑같이 그림
+    // 이미지를 object-fit: cover (+ object-position 세로 위치) 와 똑같이 그림
+    const posY = box.dataset.posY != null ? Number(box.dataset.posY) / 100 : 0.5;
     const cover = (c, ox = 0, oy = 0) => {
         const s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
         const dw = img.naturalWidth * s, dh = img.naturalHeight * s;
-        c.drawImage(img, (W - dw) / 2 + ox, (H - dh) / 2 + oy, dw, dh);
+        c.drawImage(img, (W - dw) / 2 + ox, (H - dh) * posY + oy, dw, dh);
     };
 
     // 처음 움직일 때 캔버스를 이미지 크기에 맞춰 준비
@@ -248,17 +249,19 @@ const pages = {
                 <div class="detail-media"><img src="${w.image}" alt="${escapeHtml(w.title)}"></div>
                 <div class="detail-info work-caption">
                     <h1>${escapeHtml(w.title)}</h1>
-                    <!-- 참고: artistjinju.com — 제목 / (한 줄 띄고) 재료 + 크기 / 연도 -->
-                    ${[w.medium, w.size].filter(Boolean).length ? `<p>${[w.medium, w.size].filter(Boolean).map(escapeHtml).join(" ")}</p>` : ""}
-                    ${w.year ? `<p>${w.year}</p>` : ""}
+                    <!-- 캡션: 제목 / 연도 / 재료 / 크기 — 한 줄에 하나씩 -->
+                    ${[w.year, w.medium, w.size].filter(Boolean).map((v) => `<p>${escapeHtml(v)}</p>`).join("")}
                 </div>
             </div>
             ${w.details && w.details.length ? `
-            <div class="detail-cuts">
+            <div class="detail-cuts${w.pairDetails ? " detail-cuts--pair" : ""}">
                 ${w.details.map((d) => `<img src="${d}" alt="${escapeHtml(w.title)} 디테일" loading="lazy">`).join("")}
             </div>` : ""}
+            ${w.detailsLarge && w.detailsLarge.length ? `
+            <div class="detail-cuts detail-cuts--large">
+                ${w.detailsLarge.map((d) => `<img src="${d}" alt="${escapeHtml(w.title)} 디테일" loading="lazy">`).join("")}
+            </div>` : ""}
             ${w.installs && w.installs.length ? `
-            <p class="section-label">전시 전경</p>
             <div class="installs">
                 ${w.installs.map((x) => `
                 <figure>
@@ -355,6 +358,7 @@ function renderList(kind) {
             src: w.image,
             alt: w.title,
             caption: workCaption(w),
+            posY: w.thumbPosY,
         })));
     };
     buttons.forEach((b) => b.addEventListener("click", () => show(b.dataset.order)));

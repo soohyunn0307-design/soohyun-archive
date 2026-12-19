@@ -1,3 +1,6 @@
+/* Pretendard — 한글·영문을 한 폰트로 (웹폰트, jsDelivr CDN) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
 /* =========================================================
    Lee Soohyun — Web Archive (기획안 기반)
    키워드: 잔상 — 흐릿한 레이어가 덮인 분위기 + 깔끔하게 정리된 이미지 배치
@@ -11,7 +14,7 @@
     --faint: #cfcac2;       /* 비활성 별 */
     --line: #555555;
 
-    --font: Arial, Helvetica, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    --font: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     --gutter: 5%;
 }
 
@@ -95,7 +98,7 @@ button {
 }
 
 .site-nav a {
-    font-size: 20px;
+    font-size: 19px;
     color: var(--text);
     white-space: nowrap;
     transition: color 0.2s ease;
@@ -107,14 +110,14 @@ button {
 
 /* 아직 열리지 않은 탭 (제출용 버전) */
 .site-nav .is-disabled {
-    font-size: 20px;
+    font-size: 19px;
     color: #c9c5bf;
     white-space: nowrap;
     cursor: default;
 }
 
 @media (max-width: 760px) {
-    .site-nav .is-disabled { font-size: 16px; }
+    .site-nav .is-disabled { font-size: 15px; }
 }
 
 /* 현재 페이지: 진짜 볼드(700) 대신 살짝만 두껍게 — 로고보다 두꺼워 보이지 않게,
@@ -211,11 +214,17 @@ button {
     padding: 0 var(--gutter) 120px;
 }
 
+/* Latest / Earliest — 한 줄, 로고 바로 아래, 로고 왼쪽 선에 맞춤
+   (글자 크기는 로고의 절반 정도) */
 .sort {
-    font-size: 20px;
+    font-size: 17px;
     color: var(--text);
     line-height: 1.3;
-    margin: 0 0 70px 6px;
+    margin: -20px 0 90px 0;
+    padding-left: 0.3em;   /* 눈으로 보기에 로고와 줄이 맞도록 살짝 안쪽으로 */
+    /* 위로 당겨져 상단 메뉴 영역과 겹치므로, 메뉴보다 위에 두어야 클릭이 됨 */
+    position: relative;
+    z-index: 60;
 }
 
 .sort button {
@@ -296,9 +305,10 @@ button {
     height: auto;
 }
 
-/* 작은 작품(15 × 15 cm 등): Pantheon 이미지(1800 × 1118)와 같은 높이로, 칸 가운데에 */
+/* 작은 작품(15 × 15 cm 등): 원본이 약 570px라 크게 늘리면 흐려짐 →
+   380px 정도로 줄여 칸 가운데에 (숫자를 바꾸면 크기 조절) */
 .detail--small .detail-media img {
-    width: calc(100% * 1118 / 1800);
+    width: min(380px, 100%);
     margin: 0 auto;
 }
 
@@ -348,42 +358,68 @@ button {
 .work-caption h1 {
     font-size: 18px;
     font-weight: 700;
-    color: #000;
+    color: var(--text);   /* 목차와 같은 회색 */
     margin-bottom: 1.4em;
 }
 
 .work-caption p {
     font-size: 17px;
     line-height: 1.55;
-    color: #000;
+    color: var(--text);   /* 목차와 같은 회색 */
 }
 
+/* 디테일 컷 — 전시 전경과 똑같이 한 장씩, 가운데 정렬 */
 .detail-cuts {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 380px));
-    justify-content: center;
-    gap: 140px;
-    margin-top: 160px;
+    gap: 80px;
+    max-width: 900px;
+    margin: 160px auto 0;
 }
 
 .detail-cuts img {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     height: auto;
+    max-height: 85vh;
+    margin: 0 auto;
 }
 
-/* 전시 전경 — 한 장씩 크게, 아래에 전시 정보 */
+/* pairDetails: true 인 작품 — 디테일 컷을 두 장씩 나란히 (가운데 정렬 유지) */
+.detail-cuts--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 1000px;   /* 한 장일 때(900px)보다 조금 넓게 → 사진이 조금씩 커짐 */
+    gap: 64px;
+    align-items: center;
+}
+
+/* detailsLarge — 한 장, 나란히 놓인 디테일 컷 2장을 합친 폭(1000px)에 맞춰 가운데 정렬 */
+.detail-cuts--large {
+    max-width: 1000px;
+}
+
+.detail-cuts--large img {
+    width: 100%;
+    max-height: none;
+}
+
+@media (max-width: 760px) {
+    .detail-cuts--pair { grid-template-columns: 1fr; }
+}
+
+/* 전시 전경 — 한 장씩 크게, 모두 가운데 정렬 (캡션도 가운데) */
 .installs {
     display: grid;
     gap: 80px;
     max-width: 900px;
-    margin: 0 auto;
+    margin: 160px auto 0;   /* 제목 없이, 디테일 컷과 같은 간격으로 */
 }
 
 .installs img {
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     height: auto;
     max-height: 85vh;
-    object-fit: contain;
+    margin: 0 auto;
 }
 
 .installs figcaption {
@@ -391,7 +427,7 @@ button {
     font-size: 13px;
     line-height: 1.5;
     color: var(--text);
-    text-align: right;
+    text-align: center;
 }
 
 .detail-nav {
@@ -557,6 +593,8 @@ button {
     .grid {
         grid-template-columns: repeat(3, 1fr);
     }
+
+    .sort { margin-top: 0; }
 }
 
 @media (max-width: 760px) {
@@ -565,7 +603,7 @@ button {
     }
 
     .logo { font-size: 26px; }
-    .site-nav a { font-size: 16px; }
+    .site-nav a { font-size: 15px; }
 
     .grid,
     .grid--three {
@@ -579,8 +617,8 @@ button {
         padding-top: 20px;
     }
 
-    .detail-cuts {
-        grid-template-columns: 1fr;
+    .detail-cuts,
+    .installs {
         gap: 40px;
         margin-top: 80px;
     }
