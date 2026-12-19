@@ -244,16 +244,27 @@ const pages = {
         const next = list[(i + 1) % list.length];
 
         root.innerHTML = `
-            <div class="detail">
+            <div class="detail detail--work${w.small ? " detail--small" : ""}">
                 <div class="detail-media"><img src="${w.image}" alt="${escapeHtml(w.title)}"></div>
-                <div class="detail-info">
+                <div class="detail-info work-caption">
                     <h1>${escapeHtml(w.title)}</h1>
-                    <p class="meta">${[w.year, w.medium, w.size].filter(Boolean).map(escapeHtml).join("\n")}</p>
+                    <!-- 참고: artistjinju.com — 제목 / (한 줄 띄고) 재료 + 크기 / 연도 -->
+                    ${[w.medium, w.size].filter(Boolean).length ? `<p>${[w.medium, w.size].filter(Boolean).map(escapeHtml).join(" ")}</p>` : ""}
+                    ${w.year ? `<p>${w.year}</p>` : ""}
                 </div>
             </div>
             ${w.details && w.details.length ? `
             <div class="detail-cuts">
                 ${w.details.map((d) => `<img src="${d}" alt="${escapeHtml(w.title)} 디테일" loading="lazy">`).join("")}
+            </div>` : ""}
+            ${w.installs && w.installs.length ? `
+            <p class="section-label">전시 전경</p>
+            <div class="installs">
+                ${w.installs.map((x) => `
+                <figure>
+                    <img src="${x.src}" alt="${escapeHtml(x.caption || "전시 전경")}" loading="lazy">
+                    ${x.caption ? `<figcaption>${escapeHtml(x.caption)}</figcaption>` : ""}
+                </figure>`).join("")}
             </div>` : ""}
             <nav class="detail-nav">
                 <a href="${back}">← ${isDrawing ? "Drawings" : "Works"}</a>

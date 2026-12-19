@@ -21,6 +21,12 @@
     box-sizing: border-box;
 }
 
+/* 스크롤바 자리를 모든 페이지에서 똑같이 비워 둠
+   → 스크롤이 없는 메인 화면과 긴 페이지에서 메뉴(CV) 위치가 같아짐 */
+html {
+    scrollbar-gutter: stable;
+}
+
 body {
     background: var(--bg);
     color: var(--ink);
@@ -74,7 +80,7 @@ button {
 }
 
 .logo {
-    font-size: 40px;
+    font-size: 34px;
     font-weight: 400;
     color: #000;
     white-space: nowrap;
@@ -84,7 +90,8 @@ button {
     display: flex;
     align-items: center;
     gap: clamp(24px, 4.2vw, 72px);
-    margin-right: 4%;
+    /* CV 오른쪽 끝 위치 — 숫자를 키우면 메뉴 전체가 왼쪽으로 이동 */
+    margin-right: 1.5%;
 }
 
 .site-nav a {
@@ -110,9 +117,12 @@ button {
     .site-nav .is-disabled { font-size: 16px; }
 }
 
+/* 현재 페이지: 진짜 볼드(700) 대신 살짝만 두껍게 — 로고보다 두꺼워 보이지 않게,
+   글자 폭도 그대로라 메뉴가 옆으로 밀리지 않음 */
 .site-nav a[aria-current="page"] {
-    font-weight: 700;
-    color: var(--text);
+    font-weight: 400;
+    color: #000;
+    -webkit-text-stroke: 0.35px currentColor;
 }
 
 /* =========================================================
@@ -286,6 +296,12 @@ button {
     height: auto;
 }
 
+/* 작은 작품(15 × 15 cm 등): Pantheon 이미지(1800 × 1118)와 같은 높이로, 칸 가운데에 */
+.detail--small .detail-media img {
+    width: calc(100% * 1118 / 1800);
+    margin: 0 auto;
+}
+
 .detail-info {
     max-width: 420px;
     padding-top: 12px;
@@ -315,6 +331,33 @@ button {
     white-space: pre-line;
 }
 
+/* 작품 상세: 이미지를 크게, 캡션은 오른쪽 칸에 */
+.detail--work {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    gap: 5%;
+}
+
+/* 작품 상세 캡션 (이진주 작가 사이트 형식, 글자는 조금 더 크게)
+   제목(굵게) → 한 줄 띄고 → "재료 크기" → 연도 */
+/* 캡션은 오른쪽 칸의 왼쪽(작품 이미지 쪽)에서 시작, 글줄은 왼쪽 정렬 */
+.work-caption {
+    justify-self: start;
+    text-align: left;
+}
+
+.work-caption h1 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #000;
+    margin-bottom: 1.4em;
+}
+
+.work-caption p {
+    font-size: 17px;
+    line-height: 1.55;
+    color: #000;
+}
+
 .detail-cuts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 380px));
@@ -326,6 +369,29 @@ button {
 .detail-cuts img {
     width: 100%;
     height: auto;
+}
+
+/* 전시 전경 — 한 장씩 크게, 아래에 전시 정보 */
+.installs {
+    display: grid;
+    gap: 80px;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.installs img {
+    width: 100%;
+    height: auto;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.installs figcaption {
+    margin-top: 14px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    text-align: right;
 }
 
 .detail-nav {
@@ -498,7 +564,7 @@ button {
         --gutter: 20px;
     }
 
-    .logo { font-size: 30px; }
+    .logo { font-size: 26px; }
     .site-nav a { font-size: 16px; }
 
     .grid,

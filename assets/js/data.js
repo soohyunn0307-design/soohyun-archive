@@ -11,15 +11,17 @@ window.ARCHIVE = {
        id      : 주소에 쓰이는 영문 이름 (work.html?id=pantheon)
        year    : 정렬(Latest / Earliest)에 사용 — 모르면 null
        details : 작품 상세 페이지 아래에 보일 디테일 컷
-       ※ 크기가 기획안 페이지마다 다르게 적힌 작품은 아래 "확인 필요" 주석을 봐 주세요. */
+       small   : true 면 작품 상세 페이지에서 이미지를 작게(Pantheon 높이) 가운데 정렬
+       installs: 작품 상세 페이지 맨 아래 "전시 전경" 사진 (src, caption) — 없으면 생략 */
     works: [
+        // 정보 출처: 「이수현 포트폴리오 _2026」 (2026.12)
         {
-            id: "namun-1",
-            title: "남은 장면 I",
+            id: "aftertaste",
+            title: "Aftertaste",
             year: 2026,
             medium: "장지에 채색",
-            size: "130.3 × 193.9 cm",          // 확인 필요: 기획안 5쪽에는 193.9 × 260.6 cm
-            image: "assets/images/works/namun-1.jpg",
+            size: "193.9 × 521.2 cm",
+            image: "assets/images/works/aftertaste.jpg",
             details: ["assets/images/details/frag-01.jpg", "assets/images/details/frag-02.jpg"],
         },
         {
@@ -32,20 +34,62 @@ window.ARCHIVE = {
             details: [],
         },
         {
+            id: "piece",
+            title: "piece",
+            year: 2026,
+            medium: "장지에 채색",
+            size: "140 × 50 cm",
+            image: "assets/images/works/piece.jpg",
+            details: [],
+            installs: [
+                { src: "assets/images/installation/truehood-2026.jpg", caption: "《truehood》 홍익대학교 동양화과 졸업전시 전경, 2026, 홍익대학교 문헌관" },
+            ],
+        },
+        {
+            id: "grid",
+            title: "Grid",
+            year: 2026,
+            medium: "장지에 채색",
+            size: "15 × 15 cm",
+            image: "assets/images/works/grid.jpg",
+            details: [],
+        },
+        {
             id: "sagrada",
-            title: "Sagrada Familia",           // 기획안 18쪽에는 "Sagrada"
+            title: "Sagrada Familia",
             year: 2025,
             medium: "장지에 채색",
-            size: "113.4 × 193.9 cm",          // 확인 필요: 기획안 5쪽에는 193.9 × 112.1 cm
+            size: "112.1 × 193.9 cm",
             image: "assets/images/works/sagrada.jpg",
             details: ["assets/images/details/sagrada-d1.jpg", "assets/images/details/frag-12.jpg"],
         },
         {
-            id: "0888",
-            title: "0. 08 .7 0888",            // 확인 필요: 기획안 19쪽에는 "0. 8. 1. 7. 08:2222", 97.0 × 162.2 cm
+            id: "view-prague",
+            title: "View - Prague",
             year: 2024,
             medium: "장지에 채색",
-            size: "86 × 113.4 cm",
+            size: "130.3 × 194 cm",
+            image: "assets/images/works/view-prague.jpg",
+            details: [],
+            installs: [
+                { src: "assets/images/installation/bulgeoji-2024.jpg", caption: "《불거지고 붉어지는》 전경, 2024, 서울생활문화센터 서교" },
+            ],
+        },
+        {
+            id: "view-switzerland",
+            title: "View - Switzerland",
+            year: 2024,
+            medium: "장지에 채색",
+            size: "130.3 × 162.2 cm",
+            image: "assets/images/works/view-switzerland.jpg",
+            details: ["assets/images/details/frag-07.jpg"],
+        },
+        {
+            id: "0888",
+            title: "0. 8. 1. 7. 08:2222",
+            year: 2024,
+            medium: "장지에 채색",
+            size: "162.2 × 97.0 cm",
             image: "assets/images/works/0888.jpg",
             details: ["assets/images/details/frag-09.jpg", "assets/images/details/frag-10.jpg"],
         },
@@ -54,15 +98,34 @@ window.ARCHIVE = {
             title: "Pantheon",
             year: 2023,
             medium: "장지에 채색",
-            size: "72.7 × 116.8 cm",           // 확인 필요: 기획안 18쪽에는 97 × 113.4 cm
+            size: "72.7 × 116.8 cm",
             image: "assets/images/works/pantheon.jpg",
-            details: ["assets/images/details/pantheon-d1.jpg", "assets/images/details/frag-04.jpg"],
+            details: ["assets/images/details/pantheon-d1.jpg", "assets/images/details/pantheon-d2.jpg"],
+            installs: [
+                { src: "assets/images/installation/truehood-2026.jpg", caption: "《truehood》 홍익대학교 동양화과 졸업전시 전경, 2026, 홍익대학교 문헌관" },
+                { src: "assets/images/installation/hanil-2023.jpg", caption: "《제33회 한일 교류작품전》 전경, 2023, 오사카 예술대학교" },
+            ],
         },
-        // ↓ 기획안에 제목·연도가 없는 작품들 — 정보를 채워 주세요
-        { id: "untitled-train", title: "Untitled", year: null, medium: "장지에 채색", size: "", image: "assets/images/works/untitled-train.jpg", details: ["assets/images/details/frag-07.jpg"] },
-        { id: "untitled-water", title: "Untitled", year: null, medium: "장지에 채색", size: "", image: "assets/images/works/untitled-water.jpg", details: [] },
-        { id: "untitled-walk",  title: "Untitled", year: null, medium: "장지에 채색", size: "", image: "assets/images/works/untitled-walk.jpg",  details: [] },
-        { id: "untitled-hands", title: "Untitled", year: null, medium: "장지에 채색", size: "", image: "assets/images/works/untitled-hands.jpg", details: ["assets/images/details/frag-08.jpg"] },
+        {
+            id: "20min",
+            title: "20min",
+            year: 2023,
+            medium: "장지에 채색",
+            size: "72.7 × 181.8 cm",
+            image: "assets/images/works/20min.jpg",
+            details: [],
+        },
+        // ↓ 소품 연작 (원본: 「무제 1」 폴더) — small: true → 상세 페이지에서 작게 가운데 정렬
+        { id: "untitled-2023-01", title: "Untitled", year: 2023, medium: "장지에 채색", size: "15 × 15 cm", small: true, image: "assets/images/works/untitled-2023-01.jpg", details: [], },
+        { id: "untitled-2023-02", title: "Untitled", year: 2023, medium: "장지에 채색", size: "15 × 15 cm", small: true, image: "assets/images/works/untitled-2023-02.jpg", details: [], },
+        { id: "untitled-2023-03", title: "Untitled", year: 2023, medium: "장지에 채색", size: "15 × 15 cm", small: true, image: "assets/images/works/untitled-2023-03.jpg", details: [], },
+        { id: "untitled-2023-04", title: "Untitled", year: 2023, medium: "장지에 채색", size: "15 × 15 cm", small: true, image: "assets/images/works/untitled-2023-04.jpg", details: [], },
+        { id: "untitled-2023-05", title: "Untitled", year: 2023, medium: "장지에 채색", size: "15 × 15 cm", small: true, image: "assets/images/works/untitled-2023-05.jpg", details: [], },
+        { id: "untitled-2023-06", title: "Untitled", year: 2023, medium: "장지에 채색", size: "15 × 15 cm", small: true, image: "assets/images/works/untitled-2023-06.jpg", details: [], },
+        { id: "untitled-2023-07", title: "Untitled", year: 2023, medium: "장지에 채색", size: "15 × 15 cm", small: true, image: "assets/images/works/untitled-2023-07.jpg", details: [], },
+        { id: "untitled-2023-08", title: "Untitled", year: 2023, medium: "장지에 채색", size: "15 × 15 cm", small: true, image: "assets/images/works/untitled-2023-08.jpg", details: ["assets/images/details/frag-08.jpg"], },
+        { id: "untitled-2023-09", title: "Untitled", year: 2023, medium: "장지에 채색", size: "15 × 15 cm", small: true, image: "assets/images/works/untitled-2023-09.jpg", details: [], },
+        { id: "untitled-2023-10", title: "Untitled", year: 2023, medium: "장지에 채색", size: "15 × 15 cm", small: true, image: "assets/images/works/untitled-2023-10.jpg", details: [], },
     ],
 
     /* ---------- Drawings ----------
@@ -74,14 +137,14 @@ window.ARCHIVE = {
        x, y, w : 처음 놓이는 위치와 너비 (화면 대비 %) — 기획안 14쪽 배치를 그대로 옮김
        ※ 어느 작품의 디테일인지 제가 추측해서 연결한 것이 있어요. 틀리면 work 값을 바꿔 주세요. */
     fragments: [
-        { src: "assets/images/details/frag-01.jpg", work: "namun-1",        x: 57.5, y: 53.3, w: 14.9 },
-        { src: "assets/images/details/frag-02.jpg", work: "namun-1",        x: 36.9, y: 35.1, w: 6.3 },
+        { src: "assets/images/details/frag-01.jpg", work: "aftertaste",     x: 57.5, y: 53.3, w: 14.9 },
+        { src: "assets/images/details/frag-02.jpg", work: "aftertaste",     x: 36.9, y: 35.1, w: 6.3 },
         { src: "assets/images/details/frag-03.jpg", work: "pantheon",       x: 6.5,  y: 20.5, w: 15.0 },
         { src: "assets/images/details/frag-04.jpg", work: "pantheon",       x: 43.2, y: 24.0, w: 39.3 },
         { src: "assets/images/details/frag-05.jpg", work: "pantheon",       x: 32.5, y: 58.5, w: 14.2 },
         { src: "assets/images/details/frag-06.jpg", work: "sagrada",        x: 71.7, y: 18.5, w: 13.2 },
-        { src: "assets/images/details/frag-07.jpg", work: "untitled-train", x: 50.8, y: 75.1, w: 7.9 },
-        { src: "assets/images/details/frag-08.jpg", work: "untitled-hands", x: 92.5, y: 14.0, w: 6.0 },
+        { src: "assets/images/details/frag-07.jpg", work: "view-switzerland",x: 50.8, y: 75.1, w: 7.9 },
+        { src: "assets/images/details/frag-08.jpg", work: "untitled-2023-08",x: 92.5, y: 14.0, w: 6.0 },
         { src: "assets/images/details/frag-09.jpg", work: "0888",           x: 87.8, y: 38.8, w: 8.9 },
         { src: "assets/images/details/frag-10.jpg", work: "0888",           x: 24.3, y: 24.0, w: 9.0 },
         { src: "assets/images/details/frag-11.jpg", work: "0888",           x: 65.6, y: 53.3, w: 32.6 },
