@@ -27,8 +27,8 @@ window.ARCHIVE = {
             image: "assets/images/works/aftertaste.jpg",
             details: [],
             installs: [
-                { src: "assets/images/installation/aftertaste-view-1.jpg", caption: "" },   // 전시명·연도·장소를 알면 caption에 적어 주세요
-                { src: "assets/images/installation/aftertaste-view-2.jpg", caption: "" },
+                { src: "assets/images/installation/aftertaste-view-1.jpg", caption: "《truehood》 홍익대학교 동양화과 졸업전시 전경, 2026, 홍익대학교 문헌관" },
+                { src: "assets/images/installation/aftertaste-view-2.jpg", caption: "《truehood》 홍익대학교 동양화과 졸업전시 전경, 2026, 홍익대학교 문헌관" },
             ],
         },
         {
