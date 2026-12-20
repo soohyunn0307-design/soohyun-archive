@@ -329,7 +329,7 @@ const pages = {
 
         root.innerHTML = `
             <div class="detail detail--work${w.small ? " detail--small" : ""}">
-                <div class="detail-media"><img src="${w.image}" alt="${escapeHtml(w.title)}"></div>
+                <div class="detail-media"><img src="${w.image}" alt="${escapeHtml(w.title)}"${typeof w.small === "number" ? ` style="width: min(${w.small}px, 100%)"` : ""}></div>
                 <div class="detail-info work-caption">
                     <h1>${escapeHtml(w.title)}</h1>
                     <!-- 캡션: 제목 / 연도 / 재료 / 크기 — 한 줄에 하나씩 -->

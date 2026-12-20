@@ -15,7 +15,7 @@ window.ARCHIVE = {
        pairDetails: true 면 디테일 컷을 두 장씩 나란히 (없으면 한 장씩 가운데)
        detailsLarge: [...] 디테일 컷 아래에 더 크게, 가운데 정렬로 들어가는 사진
        thumbPosY: 숫자 면 Works 목록 썸네일의 세로 위치 조절 (0 = 맨 위, 50 = 가운데)
-       small   : true 면 작품 상세 페이지에서 이미지를 작게(Pantheon 높이) 가운데 정렬
+       small   : true 면 작품 상세 페이지에서 이미지를 작게(가로 380px) 가운데 정렬, 숫자면 그 너비(px)로
        installs: 작품 상세 페이지 맨 아래 "전시 전경" 사진 (src, caption) — 없으면 생략 */
     works: [
         // 정보 출처: 「이수현 포트폴리오 _2026」 (2026.12)
@@ -48,6 +48,7 @@ window.ARCHIVE = {
             medium: "장지에 채색",
             size: "140 × 50 cm",
             image: "assets/images/works/piece.jpg",
+            small: 310,   // 다른 작은 작품(380px)보다 조금 더 작게
             details: [],
             installs: [
                 { src: "assets/images/installation/truehood-2026.jpg", caption: "《truehood》 홍익대학교 동양화과 졸업전시 전경, 2026, 홍익대학교 문헌관" },
