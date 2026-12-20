@@ -253,7 +253,7 @@ button {
 .empty {
     padding: 60px 0;
     text-align: center;
-    font-size: 22px;
+    font-size: 16px;      /* "드로잉 작업을 준비 중입니다." 등 안내 문구 */
     color: var(--text);
 }
 
