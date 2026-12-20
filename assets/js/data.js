@@ -7,6 +7,7 @@
 
 window.ARCHIVE = {
 
+
     /* ---------- Works (회화) ----------
        id      : 주소에 쓰이는 영문 이름 (work.html?id=pantheon)
        year    : 정렬(Latest / Earliest)에 사용 — 모르면 null
@@ -145,46 +146,118 @@ window.ARCHIVE = {
     drawings: [],
 
     /* ---------- 메인 화면에 떠다니는 디테일 컷 ----------
+       묶음 3개 중 하나가 새로고침할 때마다 무작위로 나옴 (직전에 본 묶음은 피함)
        work : 클릭했을 때 넘어갈 작품 id
-       x, y, w : 처음 놓이는 위치와 너비 (화면 대비 %) — 기획안 14쪽 배치를 그대로 옮김
+       x, y, w : 처음 놓이는 위치와 너비 (화면 대비 %) — 세 묶음 모두 기획안 14쪽 배치를 따름
+       묶음 2·3: 작품 일부를 잘라 낸 조각 — Aftertaste 조각 일부는 '남은 장면 I'에서 잘라 냄
        ※ 어느 작품의 디테일인지 제가 추측해서 연결한 것이 있어요. 틀리면 work 값을 바꿔 주세요. */
-    fragments: [
-        { src: "assets/images/details/frag-01.jpg", work: "aftertaste",     x: 57.5, y: 53.3, w: 14.9 },
-        { src: "assets/images/details/frag-02.jpg", work: "aftertaste",     x: 36.9, y: 35.1, w: 6.3 },
-        { src: "assets/images/details/frag-03.jpg", work: "pantheon",       x: 6.5,  y: 20.5, w: 15.0 },
-        { src: "assets/images/details/frag-04.jpg", work: "pantheon",       x: 43.2, y: 24.0, w: 39.3 },
-        { src: "assets/images/details/frag-05.jpg", work: "pantheon",       x: 32.5, y: 58.5, w: 14.2 },
-        { src: "assets/images/details/frag-06.jpg", work: "sagrada",        x: 71.7, y: 18.5, w: 13.2 },
-        { src: "assets/images/details/frag-07.jpg", work: "view-switzerland",x: 50.8, y: 75.1, w: 7.9 },
-        { src: "assets/images/details/frag-08.jpg", work: "untitled-2023-08",x: 92.5, y: 14.0, w: 6.0 },
-        { src: "assets/images/details/frag-09.jpg", work: "0888",           x: 87.8, y: 38.8, w: 8.9 },
-        { src: "assets/images/details/frag-10.jpg", work: "0888",           x: 24.3, y: 24.0, w: 9.0 },
-        { src: "assets/images/details/frag-11.jpg", work: "0888",           x: 65.6, y: 53.3, w: 32.6 },
-        { src: "assets/images/details/frag-12.jpg", work: "sagrada",        x: 21.9, y: 72.3, w: 15.0 },
-        { src: "assets/images/details/frag-13.jpg", work: "sagrada",        x: 15.3, y: 45.4, w: 14.2 },
-        { src: "assets/images/details/frag-14.jpg", work: "sagrada",        x: 3.5,  y: 55.1, w: 9.9 },
+    fragmentSets: [
+        // 묶음 1 — 기획안 14쪽 배치 그대로
+        [
+            { src: "assets/images/details/frag-01.jpg", work: "aftertaste", x: 57.5, y: 53.3, w: 14.9 },
+            { src: "assets/images/details/frag-02.jpg", work: "aftertaste", x: 36.9, y: 35.1, w: 6.3 },
+            { src: "assets/images/details/frag-03.jpg", work: "pantheon", x: 6.5, y: 20.5, w: 15.0 },
+            { src: "assets/images/details/frag-04.jpg", work: "pantheon", x: 43.2, y: 24.0, w: 39.3 },
+            { src: "assets/images/details/frag-05.jpg", work: "pantheon", x: 32.5, y: 58.5, w: 14.2 },
+            { src: "assets/images/details/frag-06.jpg", work: "view-switzerland", x: 71.7, y: 18.5, w: 13.2 },
+            { src: "assets/images/details/frag-07.jpg", work: "view-switzerland", x: 50.8, y: 75.1, w: 7.9 },
+            { src: "assets/images/details/frag-08.jpg", work: "untitled-2023-08", x: 92.5, y: 14.0, w: 6.0 },
+            { src: "assets/images/details/frag-09.jpg", work: "0888", x: 87.8, y: 38.8, w: 8.9 },
+            { src: "assets/images/details/frag-10.jpg", work: "0888", x: 24.3, y: 24.0, w: 9.0 },
+            { src: "assets/images/details/frag-11.jpg", work: "0888", x: 65.6, y: 53.3, w: 32.6 },
+            { src: "assets/images/details/frag-12.jpg", work: "sagrada", x: 21.9, y: 72.3, w: 15.0 },
+            { src: "assets/images/details/frag-13.jpg", work: "sagrada", x: 15.3, y: 45.4, w: 14.2 },
+            { src: "assets/images/details/frag-14.jpg", work: "sagrada", x: 3.5, y: 55.1, w: 9.9 },
+        ],
+        // 묶음 2
+        [
+            { src: "assets/images/details/fragb-01.jpg", work: "aftertaste", x: 57.5, y: 53.3, w: 14.9 },
+            { src: "assets/images/details/fragb-02.jpg", work: "slash", x: 36.9, y: 35.1, w: 6.3 },
+            { src: "assets/images/details/fragb-03.jpg", work: "view-switzerland", x: 6.5, y: 20.5, w: 15.0 },
+            { src: "assets/images/details/fragb-04.jpg", work: "sagrada", x: 43.2, y: 24.0, w: 39.3 },
+            { src: "assets/images/details/fragb-05.jpg", work: "grid", x: 32.5, y: 58.5, w: 14.2 },
+            { src: "assets/images/details/fragb-06.jpg", work: "pantheon", x: 71.7, y: 18.5, w: 13.2 },
+            { src: "assets/images/details/fragb-07.jpg", work: "view-prague", x: 50.8, y: 75.1, w: 7.9 },
+            { src: "assets/images/details/fragb-08.jpg", work: "untitled-2023-03", x: 92.5, y: 14.0, w: 6.0 },
+            { src: "assets/images/details/fragb-09.jpg", work: "sagrada", x: 87.8, y: 38.8, w: 8.9 },
+            { src: "assets/images/details/fragb-10.jpg", work: "pantheon", x: 24.3, y: 24.0, w: 9.0 },
+            { src: "assets/images/details/fragb-11.jpg", work: "aftertaste", x: 65.6, y: 53.3, w: 32.6 },
+            { src: "assets/images/details/fragb-12.jpg", work: "view-switzerland", x: 21.9, y: 72.3, w: 15.0 },
+            { src: "assets/images/details/fragb-13.jpg", work: "slash", x: 15.3, y: 45.4, w: 14.2 },
+            { src: "assets/images/details/fragb-14.jpg", work: "0888", x: 3.5, y: 55.1, w: 9.9 },
+        ],
+        // 묶음 3
+        [
+            { src: "assets/images/details/fragc-01.jpg", work: "sagrada", x: 57.5, y: 53.3, w: 14.9 },
+            { src: "assets/images/details/fragc-02.jpg", work: "sagrada", x: 36.9, y: 35.1, w: 6.3 },
+            { src: "assets/images/details/fragc-03.jpg", work: "aftertaste", x: 6.5, y: 20.5, w: 15.0 },
+            { src: "assets/images/details/fragc-04.jpg", work: "view-prague", x: 43.2, y: 24.0, w: 39.3 },
+            { src: "assets/images/details/fragc-05.jpg", work: "untitled-2023-05", x: 32.5, y: 58.5, w: 14.2 },
+            { src: "assets/images/details/fragc-06.jpg", work: "pantheon", x: 71.7, y: 18.5, w: 13.2 },
+            { src: "assets/images/details/fragc-07.jpg", work: "0888", x: 50.8, y: 75.1, w: 7.9 },
+            { src: "assets/images/details/fragc-08.jpg", work: "grid", x: 92.5, y: 14.0, w: 6.0 },
+            { src: "assets/images/details/fragc-09.jpg", work: "slash", x: 87.8, y: 38.8, w: 8.9 },
+            { src: "assets/images/details/fragc-10.jpg", work: "view-switzerland", x: 24.3, y: 24.0, w: 9.0 },
+            { src: "assets/images/details/fragc-11.jpg", work: "aftertaste", x: 65.6, y: 53.3, w: 32.6 },
+            { src: "assets/images/details/fragc-12.jpg", work: "pantheon", x: 21.9, y: 72.3, w: 15.0 },
+            { src: "assets/images/details/fragc-13.jpg", work: "aftertaste", x: 15.3, y: 45.4, w: 14.2 },
+            { src: "assets/images/details/fragc-14.jpg", work: "sagrada", x: 3.5, y: 55.1, w: 9.9 },
+        ],
     ],
 
     /* ---------- Journal (잔상 사진 기록) ----------
        stars   : 1 = C컷, 2 = B컷, 3 = A컷
-       date    : "MMDD HH:MM" 형식 (예: "0803 11:06")
-       place   : 촬영 장소
-       info    : 사진 정보 (카메라, 설정 등) — 자유롭게
+       date    : 촬영 날짜·시간 (현지 시간. 카메라가 한국 시간이던 사진은 -7시간 해서 적음)
+       place   : 촬영 장소 (원본에 위치 정보가 없어서 사진을 보고 확실한 곳만 적음)
+       info    : 카메라 · 렌즈 · 조리개 · 셔터 속도 · ISO (원본에서 꺼낸 값, 줄바꿈은 \n)
        comment : 가벼운 일기 / 코멘트
-       ※ j13 말고는 기획안에 정보가 없어서 비워 두었고, 별점은 임시로 넣어 둔 값이에요. */
+       ※ 최신 사진이 위로. j03~j06, j12 는 원본이 없어 정보가 비어 있음. */
     journal: [
-        { id: "j13", src: "assets/images/journal/j13.jpg", stars: 1, date: "0803 11:06", place: "Prague", info: "", comment: "도이가 마쥬 원피스를 입고 체코를 활보한다..\n내 최애 착장이며 한 번도 도이를 선명하게 찍어본 적이 없다.." },
+        { id: "p3585", src: "assets/images/journal/dscf3585.jpg", stars: 2, date: "2025.08.25 21:48", place: "Barcelona", info: "FUJIFILM X100V\n23mm · f/4 · 1/6s · ISO 400", comment: "" },
+        { id: "p3584", src: "assets/images/journal/dscf3584.jpg", stars: 3, date: "2025.08.25 21:47", place: "Barcelona", info: "FUJIFILM X100V\n23mm · f/4 · 1/7s · ISO 400", comment: "" },
+        { id: "p3583", src: "assets/images/journal/dscf3583.jpg", stars: 3, date: "2025.08.25 21:47", place: "Barcelona", info: "FUJIFILM X100V\n23mm · f/4 · 0.3s · ISO 400", comment: "" },
+        { id: "p3579", src: "assets/images/journal/dscf3579.jpg", stars: 2, date: "2025.08.25 21:41", place: "Barcelona", info: "FUJIFILM X100V\n23mm · f/4 · 1/5s · ISO 400", comment: "" },
+        { id: "p3570", src: "assets/images/journal/dscf3570.jpg", stars: 1, date: "2025.08.25 21:29", place: "Barcelona", info: "FUJIFILM X100V\n23mm · f/4 · 0.3s · ISO 400", comment: "" },
+        { id: "p3569", src: "assets/images/journal/dscf3569.jpg", stars: 2, date: "2025.08.25 21:26", place: "Barcelona", info: "FUJIFILM X100V\n23mm · f/4 · 0.6s · ISO 400", comment: "" },
+        { id: "p3392", src: "assets/images/journal/dscf3392.jpg", stars: 2, date: "2025.08.19 12:12", place: "", info: "FUJIFILM X100V\n23mm · f/4.5 · 1/14s · ISO 400", comment: "" },
+        { id: "p3380", src: "assets/images/journal/dscf3380.jpg", stars: 2, date: "2025.08.19 01:14", place: "", info: "FUJIFILM X100V\n23mm · f/4.5 · 1/9s · ISO 640", comment: "" },
+        { id: "p3363", src: "assets/images/journal/dscf3363.jpg", stars: 1, date: "2025.08.17 19:49", place: "", info: "FUJIFILM X100V\n23mm · f/4.5 · 1/30s · ISO 400", comment: "" },
+        { id: "p3289", src: "assets/images/journal/dscf3289.jpg", stars: 2, date: "2025.08.16 18:27", place: "", info: "FUJIFILM X100V\n23mm · f/4.5 · 0.5s · ISO 400", comment: "" },
+        { id: "p3285", src: "assets/images/journal/dscf3285.jpg", stars: 3, date: "2025.08.16 17:58", place: "", info: "FUJIFILM X100V\n23mm · f/4.5 · 2s · ISO 400", comment: "" },
+        { id: "p3283", src: "assets/images/journal/dscf3283.jpg", stars: 1, date: "2025.08.16 17:12", place: "", info: "FUJIFILM X100V\n23mm · f/4.5 · 1/1100s · ISO 400", comment: "" },
+        { id: "p3281", src: "assets/images/journal/dscf3281.jpg", stars: 1, date: "2025.08.16 17:03", place: "", info: "FUJIFILM X100V\n23mm · f/4.5 · 1/340s · ISO 400", comment: "" },
+        { id: "p3157", src: "assets/images/journal/dscf3157.jpg", stars: 1, date: "2025.08.16 14:55", place: "", info: "FUJIFILM X100V\n23mm · f/4.5 · 1/600s · ISO 400", comment: "" },
+        { id: "p3036", src: "assets/images/journal/dscf3036.jpg", stars: 2, date: "2025.07.10 23:08", place: "", info: "FUJIFILM X100V\n23mm · f/4 · 0.4s · ISO 400", comment: "" },
+        { id: "p2973", src: "assets/images/journal/dscf2973.jpg", stars: 1, date: "2025.04.11 17:50", place: "", info: "FUJIFILM X100V\n23mm · f/7.1 · 0.5s · ISO 400", comment: "" },
+        { id: "p2947", src: "assets/images/journal/dscf2947.jpg", stars: 2, date: "2025.04.10 18:34", place: "", info: "FUJIFILM X100V\n23mm · f/7.1 · 1/100s · ISO 400", comment: "" },
+        { id: "p2870", src: "assets/images/journal/dscf2870.jpg", stars: 3, date: "2025.01.31 10:34", place: "", info: "FUJIFILM X100V\n23mm · f/6.4 · 1.6s · ISO 400", comment: "" },
+        { id: "p2866", src: "assets/images/journal/dscf2866.jpg", stars: 2, date: "2025.01.31 10:31", place: "", info: "FUJIFILM X100V\n23mm · f/6.4 · 0.3s · ISO 400", comment: "" },
+        { id: "p2831", src: "assets/images/journal/dscf2831.jpg", stars: 1, date: "2025.01.31 08:24", place: "", info: "FUJIFILM X100V\n23mm · f/6.4 · 0.5s · ISO 400", comment: "" },
+        { id: "p1740", src: "assets/images/journal/dscf1740.jpg", stars: 1, date: "2023.08.19 20:08", place: "", info: "FUJIFILM X100V\n23mm · f/11 · 2s · ISO 3200", comment: "" },
+        { id: "p1641", src: "assets/images/journal/dscf1641.jpg", stars: 3, date: "2023.08.17 20:54", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1s · ISO 3200", comment: "" },
+        { id: "j10", src: "assets/images/journal/dscf1640.jpg", stars: 3, date: "2023.08.17 20:27", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 0.9s · ISO 3200", comment: "" },
+        { id: "j11", src: "assets/images/journal/dscf1630.jpg", stars: 3, date: "2023.08.17 20:22", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 0.8s · ISO 3200", comment: "" },
+        { id: "p1628", src: "assets/images/journal/dscf1628.jpg", stars: 3, date: "2023.08.17 20:21", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 0.3s · ISO 3200", comment: "" },
         { id: "j12", src: "assets/images/journal/j12.jpg", stars: 2, date: "", place: "", info: "", comment: "" },
-        { id: "j01", src: "assets/images/journal/j01.jpg", stars: 1, date: "", place: "", info: "", comment: "" },
+        { id: "j09", src: "assets/images/journal/dscf1625.jpg", stars: 1, date: "2023.08.17 20:17", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1/6s · ISO 3200", comment: "" },
+        { id: "p1623", src: "assets/images/journal/dscf1623.jpg", stars: 2, date: "2023.08.17 20:16", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1/13s · ISO 3200", comment: "" },
+        { id: "j07", src: "assets/images/journal/dscf1622.jpg", stars: 2, date: "2023.08.17 20:16", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1/9s · ISO 3200", comment: "" },
+        { id: "j13", src: "assets/images/journal/dscf1621.jpg", stars: 1, date: "0803 11:06", place: "Prague", info: "FUJIFILM X100V\n23mm · f/14 · 1/4s · ISO 3200", comment: "도이가 마쥬 원피스를 입고 체코를 활보한다..\n내 최애 착장이며 한 번도 도이를 선명하게 찍어본 적이 없다.." },
+        { id: "j08", src: "assets/images/journal/dscf1620.jpg", stars: 2, date: "2023.08.17 20:16", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1/8s · ISO 3200", comment: "" },
+        { id: "p1619", src: "assets/images/journal/dscf1619.jpg", stars: 2, date: "2023.08.17 20:16", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1/8s · ISO 3200", comment: "" },
+        { id: "p1573", src: "assets/images/journal/dscf1573.jpg", stars: 3, date: "2023.08.17 15:49", place: "", info: "FUJIFILM X100V\n23mm · f/13 · 0.4s · ISO 3200", comment: "" },
         { id: "j06", src: "assets/images/journal/j06.jpg", stars: 2, date: "", place: "", info: "", comment: "" },
+        { id: "p1478", src: "assets/images/journal/dscf1478.jpg", stars: 2, date: "2023.08.16 18:28", place: "", info: "FUJIFILM X100V\n23mm · f/13 · 1/18s · ISO 3200", comment: "" },
         { id: "j05", src: "assets/images/journal/j05.jpg", stars: 1, date: "", place: "", info: "", comment: "" },
-        { id: "j10", src: "assets/images/journal/j10.jpg", stars: 3, date: "", place: "", info: "", comment: "" },
-        { id: "j11", src: "assets/images/journal/j11.jpg", stars: 3, date: "", place: "", info: "", comment: "" },
-        { id: "j09", src: "assets/images/journal/j09.jpg", stars: 1, date: "", place: "", info: "", comment: "" },
-        { id: "j07", src: "assets/images/journal/j07.jpg", stars: 2, date: "", place: "", info: "", comment: "" },
+        { id: "p1123", src: "assets/images/journal/dscf1123.jpg", stars: 3, date: "2023.08.09 23:31", place: "Budapest", info: "FUJIFILM X100V\n23mm · f/13 · 0.4s · ISO 3200", comment: "" },
         { id: "j03", src: "assets/images/journal/j03.jpg", stars: 3, date: "", place: "", info: "", comment: "" },
-        { id: "j02", src: "assets/images/journal/j02.jpg", stars: 1, date: "", place: "", info: "", comment: "" },
-        { id: "j08", src: "assets/images/journal/j08.jpg", stars: 2, date: "", place: "", info: "", comment: "" },
         { id: "j04", src: "assets/images/journal/j04.jpg", stars: 1, date: "", place: "", info: "", comment: "" },
+        { id: "p1118", src: "assets/images/journal/dscf1118.jpg", stars: 2, date: "2023.08.09 23:11", place: "Budapest", info: "FUJIFILM X100V\n23mm · f/13 · 0.9s · ISO 3200", comment: "" },
+        { id: "p1085", src: "assets/images/journal/dscf1085.jpg", stars: 1, date: "2023.08.03 22:29", place: "", info: "FUJIFILM X100V\n23mm · f/8 · 1.4s · ISO 3200", comment: "" },
+        { id: "j02", src: "assets/images/journal/dscf1039.jpg", stars: 1, date: "2023.08.03 17:11", place: "Prague", info: "FUJIFILM X100V\n23mm · f/8 · 1/60s · ISO 200", comment: "" },
+        { id: "j01", src: "assets/images/journal/dscf1038.jpg", stars: 1, date: "2023.08.03 17:11", place: "Prague", info: "FUJIFILM X100V\n23mm · f/8 · 1/140s · ISO 160", comment: "" },
+        { id: "p1031", src: "assets/images/journal/dscf1031.jpg", stars: 2, date: "2023.08.03 17:08", place: "Prague", info: "FUJIFILM X100V\n23mm · f/8 · 1/300s · ISO 160", comment: "" },
+        { id: "p1030", src: "assets/images/journal/dscf1030.jpg", stars: 2, date: "2023.08.03 17:08", place: "Prague", info: "FUJIFILM X100V\n23mm · f/8 · 1/180s · ISO 160", comment: "" },
+        { id: "p1028", src: "assets/images/journal/dscf1028.jpg", stars: 1, date: "2023.08.03 17:07", place: "Prague", info: "FUJIFILM X100V\n23mm · f/8 · 1/60s · ISO 200", comment: "" },
     ],
 };

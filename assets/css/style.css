@@ -1,5 +1,7 @@
 /* Pretendard — 한글·영문을 한 폰트로 (웹폰트, jsDelivr CDN) */
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+/* IBM Plex Mono — Journal 사진의 카메라 정보용 고정폭 폰트 */
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css");
 
 /* =========================================================
    Lee Soohyun — Web Archive (기획안 기반)
@@ -63,7 +65,7 @@ button {
     position: relative;
     z-index: 50;
     width: 100%;
-    padding: 55px var(--gutter) 40px;
+    padding: 33px var(--gutter) 40px;   /* 위 여백 — 줄이면 이름·메뉴가 위로 */
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -170,6 +172,19 @@ button {
 .drift-stage.has-focus .frag:not(:hover) {
     opacity: 0.35 !important;
 }
+
+/* ---------- 메인: 호흡 — 평소엔 아주 흐리게, 한 번에 하나씩 천천히 떠오름 ---------- */
+.drift-breath .frag {
+    animation: none;
+    opacity: 0.2;             /* 평소 진하기 — 낮출수록 더 옅게 */
+    filter: blur(9px);        /* 평소 흐림 — 키울수록 더 흐리게 */
+    transition: opacity 3s ease, filter 3s ease;
+}
+/* 떠오른 조각: 아직은 살짝 흐릿하게 (완전히 선명해지는 건 마우스·터치를 했을 때만) */
+.drift-breath .frag.is-lit { opacity: 0.85; filter: blur(2px); z-index: 10; }
+/* 마우스·터치 중에는 빠르게 반응 */
+.drift-breath .frag:hover,
+.drift-breath .frag:focus-visible { transition: opacity 0.4s ease, filter 0.4s ease; }
 
 /* 컷 위에 마우스를 올렸을 때 아래에 뜨는 작품 정보 */
 .frag-caption {
@@ -325,8 +340,10 @@ button {
 }
 
 .detail-info .meta {
-    font-size: 16px;
-    line-height: 1.4;
+    font-family: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;  /* 고정폭 */
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    line-height: 1.7;
     color: var(--text);
     padding-bottom: 14px;
     border-bottom: 1px solid var(--line);
@@ -356,15 +373,15 @@ button {
 }
 
 .work-caption h1 {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text);   /* 목차와 같은 회색 */
+    font-size: 20px;      /* Journal 사진 제목(날짜·장소)과 같게 */
+    font-weight: 400;
+    color: #000;
     margin-bottom: 1.4em;
 }
 
 .work-caption p {
-    font-size: 17px;
-    line-height: 1.55;
+    font-size: 16px;      /* Journal 코멘트와 같게 */
+    line-height: 1.6;
     color: var(--text);   /* 목차와 같은 회색 */
 }
 
@@ -459,7 +476,7 @@ button {
 .star-tabs {
     display: flex;
     justify-content: center;
-    align-items: baseline;
+    align-items: center;      /* All과 별의 가운데 높이를 맞춤 */
     gap: 28px;
     font-size: 28px;
     letter-spacing: 2px;
@@ -494,6 +511,73 @@ button {
     color: var(--muted);
 }
 
+/* 사진 페이지 — 방문자 별점 (위쪽 별 탭과 같은 별 모양) */
+.rate {
+    margin-top: 48px;
+}
+
+.rate-label {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.rate-stars {
+    display: flex;
+    gap: 6px;
+    font-size: 28px;
+    line-height: 1;
+}
+
+.rate-stars button {
+    color: var(--faint);
+    transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.rate-stars button.is-on {
+    color: #333;
+}
+
+.rate-stars button:not(:disabled):hover {
+    transform: scale(1.08);
+}
+
+.rate-stars button:disabled {
+    cursor: default;
+}
+
+.rate-submit {
+    margin-top: 18px;
+    padding: 8px 22px;
+    border: 1px solid #333;
+    border-radius: 999px;
+    font-size: 14px;
+    color: #333;
+    transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.rate-submit:not(:disabled):hover {
+    background: #333;
+    color: #fff;
+}
+
+.rate-submit:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.rate.is-done .rate-submit {
+    opacity: 0.5;
+    border-color: var(--faint);
+}
+
+.rate-result {
+    margin-top: 12px;
+    font-size: 14px;
+    color: var(--text);
+    min-height: 1.4em;
+}
+
 /* =========================================================
    Artist's notes
    ========================================================= */
@@ -501,7 +585,7 @@ button {
     position: relative;
     z-index: 1;
     max-width: 920px;
-    padding: 60px 0 0 1%;
+    padding: 60px 0 0;        /* 왼쪽 여백 없음 — 이름(Lee Soohyun) 왼쪽 선과 맞춤 */
 }
 
 .notes p {
@@ -550,7 +634,7 @@ button {
    CV
    ========================================================= */
 .cv {
-    text-align: center;
+    text-align: left;
     padding-top: 70px;
     font-size: 18px;
     line-height: 1.45;
@@ -560,7 +644,7 @@ button {
 .cv h1 {
     font-size: 19px;
     color: #000;
-    margin-bottom: 44px;
+    margin-bottom: 4px;       /* 제목 아래 간격 — 학력·단체전과 같게 */
 }
 
 .cv h2 {
@@ -581,7 +665,7 @@ button {
         flex-direction: column;
         align-items: flex-start;
         gap: 28px;
-        padding: 40px var(--gutter) 36px;
+        padding: 26px var(--gutter) 36px;
     }
 
     .site-nav {

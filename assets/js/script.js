@@ -135,6 +135,20 @@ function attachTrail(box) {
 /* =========================================================
    2. 떠다니는 흐릿한 이미지 (메인, Artist's notes 배경)
    ========================================================= */
+// 떠다니는 조각 묶음 하나를 무작위로 고름 — 직전에 본 묶음은 되도록 피함
+function pickFragmentSet() {
+    const sets = A.fragmentSets || [A.fragments];
+    let last = -1;
+    try { last = Number(localStorage.getItem("fragSet") ?? -1); } catch (e) {}
+    // 미리보기: index.html?set=2 처럼 묶음 번호를 직접 지정할 수 있음
+    const forced = Number(new URLSearchParams(location.search).get("set"));
+    if (forced >= 1 && forced <= sets.length) return sets[forced - 1];
+    let i = Math.floor(Math.random() * sets.length);
+    if (sets.length > 1 && i === last) i = (i + 1 + Math.floor(Math.random() * (sets.length - 1))) % sets.length;
+    try { localStorage.setItem("fragSet", i); } catch (e) {}
+    return sets[i];
+}
+
 function startDrift(stage, { interactive = true } = {}) {
     const rnd = (a, b) => a + Math.random() * (b - a);
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -142,7 +156,8 @@ function startDrift(stage, { interactive = true } = {}) {
     const items = [];
 
     // 배경용(Artist's notes)일 때는 몇 장만, 작고 옅게
-    const list = interactive ? A.fragments : A.fragments.filter((_, i) => i % 2 === 0);
+    const frags = pickFragmentSet();
+    const list = interactive ? frags : frags.filter((_, i) => i % 2 === 0);
 
     list.forEach((f) => {
         const el = document.createElement(interactive ? "a" : "div");
@@ -208,13 +223,81 @@ function startDrift(stage, { interactive = true } = {}) {
     requestAnimationFrame(frame);
 }
 
+/* ---------- 메인: 선명해졌다 흐려지는 호흡 ----------
+   평소엔 모든 조각이 아주 흐리게 깔려 있고, 약 4초마다 한 조각씩 천천히 떠올랐다 가라앉음.
+   마우스를 올리거나 터치하면 그 조각이 완전히 선명해짐 */
+function driftBreath(stage) {
+    const frags = [...stage.querySelectorAll(".frag")];
+    if (!frags.length) return;
+    let prev = -1;
+    const next = () => {
+        let i;
+        do { i = Math.floor(Math.random() * frags.length); } while (i === prev && frags.length > 1);
+        prev = i;
+        const el = frags[i];
+        el.classList.add("is-lit");
+        setTimeout(() => el.classList.remove("is-lit"), 5000);
+    };
+    next();
+    setInterval(next, 4200);
+}
+
+/* ---------- Journal 사진 별점 (방문자) ----------
+   별 1~3개를 고르고 "제출"을 누르면 제출된 모습으로 바뀜.
+   별점은 어디로 보내지지 않고, 그 방문자의 브라우저에만 기억됨 (다시 와도 제출됨으로 보임). */
+function photoRating(id, form) {
+    const key = `rated:${id}`;
+    const btns = [...form.querySelectorAll(".rate-stars button")];
+    const submit = form.querySelector(".rate-submit");
+    const result = form.querySelector(".rate-result");
+    let picked = 0;
+
+    const paint = (n) => btns.forEach((b) => b.classList.toggle("is-on", Number(b.dataset.n) <= n));
+    const lock = (n) => {
+        paint(n);
+        btns.forEach((b) => (b.disabled = true));
+        submit.disabled = true;
+        submit.textContent = "제출됨";
+        form.classList.add("is-done");
+    };
+
+    btns.forEach((b) => {
+        const n = Number(b.dataset.n);
+        b.addEventListener("mouseenter", () => !form.classList.contains("is-done") && paint(n));
+        b.addEventListener("mouseleave", () => !form.classList.contains("is-done") && paint(picked));
+        b.addEventListener("click", () => {
+            picked = n;
+            paint(n);
+            btns.forEach((x) => x.setAttribute("aria-checked", String(x === b)));
+            submit.disabled = false;
+        });
+    });
+
+    const already = Number(localStorage.getItem(key));
+    if (already) {
+        lock(already);
+        result.textContent = "별점을 남겨 주셨어요.";
+    }
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!picked) return;
+        localStorage.setItem(key, String(picked));
+        lock(picked);
+        result.textContent = "기록되었어요. 고마워요!";
+    });
+}
+
 /* =========================================================
    3. 페이지별 기능
    ========================================================= */
 const pages = {
 
     home() {
-        startDrift($("#drift"));
+        const stage = $("#drift");
+        document.body.classList.add("drift-breath");
+        startDrift(stage);
+        driftBreath(stage);
     },
 
     notes() {
@@ -324,6 +407,14 @@ const pages = {
                     ${title ? `<h1>${escapeHtml(title)}</h1>` : ""}
                     ${p.info ? `<p class="meta">${escapeHtml(p.info)}</p>` : ""}
                     ${p.comment ? `<p class="comment">${escapeHtml(p.comment)}</p>` : ""}
+                    <form class="rate" id="rate">
+                        <p class="rate-label">이 사진에 별점을 남겨 주세요</p>
+                        <div class="rate-stars" role="radiogroup" aria-label="별점">
+                            ${[1, 2, 3].map((n) => `<button type="button" role="radio" aria-checked="false" aria-label="별 ${n}개" data-n="${n}">★</button>`).join("")}
+                        </div>
+                        <button type="submit" class="rate-submit" disabled>제출</button>
+                        <p class="rate-result" aria-live="polite"></p>
+                    </form>
                 </div>
             </div>
             <p class="section-label">비슷한 사진</p>
@@ -332,6 +423,8 @@ const pages = {
 
         $("#similar").append(...similar.map((x) =>
             afterimageTile({ href: `photo.html?id=${x.id}`, src: x.src, alt: photoTitle(x), ratio: "3 / 2" })));
+
+        photoRating(p.id, $("#rate"));
     },
 };
 
