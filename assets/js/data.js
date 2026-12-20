@@ -243,7 +243,7 @@ window.ARCHIVE = {
         { id: "j09", src: "assets/images/journal/dscf1625.jpg", stars: 1, date: "2023.08.17 20:17", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1/6s · ISO 3200", comment: "" },
         { id: "p1623", src: "assets/images/journal/dscf1623.jpg", stars: 2, date: "2023.08.17 20:16", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1/13s · ISO 3200", comment: "" },
         { id: "j07", src: "assets/images/journal/dscf1622.jpg", stars: 2, date: "2023.08.17 20:16", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1/9s · ISO 3200", comment: "" },
-        { id: "j13", src: "assets/images/journal/dscf1621.jpg", stars: 1, date: "0803 11:06", place: "Prague", info: "FUJIFILM X100V\n23mm · f/14 · 1/4s · ISO 3200", comment: "도이가 마쥬 원피스를 입고 체코를 활보한다..\n내 최애 착장이며 한 번도 도이를 선명하게 찍어본 적이 없다.." },
+        { id: "j13", src: "assets/images/journal/dscf1621.jpg", stars: 1, date: "0803 11:06", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1/4s · ISO 3200", comment: "도이가 마쥬 원피스를 입고 로마를 활보한다..\n내 최애 착장이며 한 번도 도이를 선명하게 찍어본 적이 없다.." },
         { id: "j08", src: "assets/images/journal/dscf1620.jpg", stars: 2, date: "2023.08.17 20:16", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1/8s · ISO 3200", comment: "" },
         { id: "p1619", src: "assets/images/journal/dscf1619.jpg", stars: 2, date: "2023.08.17 20:16", place: "Rome", info: "FUJIFILM X100V\n23mm · f/14 · 1/8s · ISO 3200", comment: "" },
         { id: "p1573", src: "assets/images/journal/dscf1573.jpg", stars: 3, date: "2023.08.17 15:49", place: "", info: "FUJIFILM X100V\n23mm · f/13 · 0.4s · ISO 3200", comment: "" },
