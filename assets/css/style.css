@@ -713,6 +713,12 @@ button {
 
     .sort { margin-bottom: 40px; font-size: 15px; }   /* 휴대폰에서만 Latest / Earliest 작게 */
     .contact-lines { font-size: 16px; }
+
+    /* 휴대폰에서만 CV 글자 작게 */
+    .cv { font-size: 15px; padding-top: 40px; word-break: keep-all; }
+    .cv h1,
+    .cv h2 { font-size: 16px; }
+    .cv h2 { margin-top: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
