@@ -32,6 +32,13 @@ html {
     scrollbar-gutter: stable;
 }
 
+/* 메인은 스크롤이 없으니 스크롤바 자리를 비워 두지 않음
+   (비워 두면 오른쪽에 흰 세로 띠가 생기고 조각이 그 앞에서 잘려 보임) */
+html:has(body[data-page="home"]) {
+    scrollbar-gutter: auto;
+    overflow: hidden;
+}
+
 body {
     background: var(--bg);
     color: var(--ink);
