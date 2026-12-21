@@ -38,6 +38,10 @@ html:has(body[data-page="home"]) {
     scrollbar-gutter: auto;
     overflow: hidden;
 }
+/* 대신 다른 페이지의 스크롤바 폭만큼 메뉴를 안쪽으로 — 페이지를 넘겨도 메뉴 위치가 그대로 */
+.page-home .site-header {
+    padding-right: calc(var(--gutter) + var(--sbw, 0px));
+}
 
 body {
     background: var(--bg);

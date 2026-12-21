@@ -294,6 +294,12 @@ function photoRating(id, form) {
 const pages = {
 
     home() {
+        // 이 브라우저의 스크롤바 폭을 재서 메뉴 위치를 다른 페이지와 맞춤 (화면 위에 겹치는 스크롤바면 0)
+        const probe = document.createElement("div");
+        probe.style.cssText = "position:absolute;top:-999px;width:100px;height:100px;overflow:scroll";
+        document.body.append(probe);
+        document.documentElement.style.setProperty("--sbw", `${probe.offsetWidth - probe.clientWidth}px`);
+        probe.remove();
         const stage = $("#drift");
         document.body.classList.add("drift-breath");
         startDrift(stage);
